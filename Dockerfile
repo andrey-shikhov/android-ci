@@ -19,9 +19,12 @@ ENV DEBIAN_FRONTEND=noninteractive \
 # curl/jq/zip/unzip: used across ci/*.yml scripts. openssh-client: used by deploy*.yml.
 # libatomic1: the Node.js binary the Kotlin Wasm/JS Gradle plugin downloads for browser builds
 # (webpack, yarn) fails to start without libatomic.so.1.
+# libgl1/libx11-6/libfontconfig1 + the X extensions: Compose Multiplatform desktop UI tests (jvmTest) render
+# with skiko, which links libGL, libX11 and fontconfig, and AWT loads the X extensions.
 RUN apt-get update -qq && \
     apt-get install -y -qq --no-install-recommends \
-      git curl wget unzip zip jq openssh-client locales ca-certificates libatomic1 && \
+      git curl wget unzip zip jq openssh-client locales ca-certificates libatomic1 \
+      libgl1 libx11-6 libfontconfig1 libxext6 libxrender1 libxi6 libxtst6 && \
     locale-gen en_US.UTF-8 && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
